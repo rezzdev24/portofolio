@@ -998,3 +998,46 @@ main, section, footer, header {
     .float, .deco { animation: none; }
     html { scroll-behavior: auto; }
 }
+
+.music-btn {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+
+    width: 76px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f7f4eb;
+    border: 5px solid #101c30;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.08);
+}
+
+.music-btn svg {
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+    stroke: #101c30;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.judul-bukutamu {
+    color: white;
+    text-decoration: none;
+}
