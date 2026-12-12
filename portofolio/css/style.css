@@ -1,16 +1,16 @@
-/* ============ WARNA ============ */
-/* Ganti warna di sini saja, nanti seluruh halaman ikut berubah */
 :root {
     --biru-tua: #1e45b0;
     --biru: #3f7fd6;
     --biru-muda: #6aa6e8;
     --hijau-tosca: #3b8ca3;
     --putih: #ffffff;
-    --kaca: rgba(255, 255, 255, 0.12);       /* latar kotak transparan */
-    --garis-kaca: rgba(255, 255, 255, 0.3);  /* garis tepi kotak */
+    --kaca: rgba(255, 255, 255, 0.12);
+    --garis-kaca: rgba(255, 255, 255, 0.3);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.25);
+    --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* ============ DASAR ============ */
 * {
     margin: 0;
     padding: 0;
@@ -18,7 +18,8 @@
 }
 
 html {
-    scroll-behavior: smooth; /* scroll halus saat klik menu */
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -28,9 +29,9 @@ body {
     background: linear-gradient(var(--biru-tua), var(--biru), var(--biru-tua));
     background-attachment: fixed;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* lingkaran kuning di pojok kanan atas (seperti matahari) */
 body::before {
     content: "";
     position: absolute;
@@ -40,6 +41,12 @@ body::before {
     height: 340px;
     background: radial-gradient(closest-side, rgba(233, 214, 76, 0.8), transparent);
     pointer-events: none;
+    animation: glow-pulse 6s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.15); }
 }
 
 section, footer, header {
@@ -47,19 +54,24 @@ section, footer, header {
     z-index: 1;
 }
 
-/* ============ NAVBAR ============ */
 .navbar-wrapper {
-    position: sticky; /* menempel di atas saat di-scroll */
+    position: sticky;
     top: 0;
     z-index: 100;
-    padding: 18px 50px;
-    background: rgba(30, 69, 176, 0.8);
+    padding: 14px 50px;
+    background: rgba(30, 69, 176, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: padding var(--transition), background var(--transition);
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .logo {
@@ -67,6 +79,12 @@ section, footer, header {
     font-size: 38px;
     color: var(--putih);
     text-decoration: none;
+    transition: transform var(--transition), text-shadow var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.06) rotate(-2deg);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
 }
 
 .navbar ul {
@@ -79,37 +97,59 @@ section, footer, header {
     color: var(--putih);
     text-decoration: none;
     font-size: 15px;
+    position: relative;
+    padding: 4px 0;
+    transition: color var(--transition);
 }
 
-.navbar ul a:hover {
-    text-decoration: underline;
+.navbar ul a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--putih);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width var(--transition);
 }
 
-/* ============ HERO (bagian paling atas) ============ */
+.navbar ul a:hover::after {
+    width: 100%;
+}
+
 .hero {
     min-height: 90vh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 60px 20px 40px;
 }
 
 .hero h1 {
-    font-size: 40px;
+    font-size: clamp(28px, 5vw, 48px);
     margin-bottom: 18px;
+    animation: fade-up 0.9s ease both;
 }
 
 .hero-text {
-    max-width: 520px;
-    font-size: 17px;
+    max-width: 560px;
+    font-size: clamp(15px, 2vw, 17px);
+    animation: fade-up 0.9s ease 0.15s both;
 }
 
 .hero-text a {
     color: var(--putih);
+    transition: opacity var(--transition);
 }
 
-/* kotak hijau tempat foto */
+.hero-text a:hover {
+    opacity: 0.8;
+}
+
 .hero-desk {
     position: relative;
     margin-top: 50px;
@@ -118,38 +158,59 @@ section, footer, header {
     padding: 20px;
     background: var(--hijau-tosca);
     border-radius: 25px;
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: fade-up 0.9s ease 0.3s both;
+}
+
+.hero-desk:hover {
+    transform: translateY(-8px) rotate(0.5deg);
+    box-shadow: var(--shadow-hover);
 }
 
 .hero-desk img {
     display: block;
     width: 100%;
     border-radius: 15px;
+    transition: transform var(--transition);
 }
 
-/* emoji yang melayang di sekitar foto */
+.hero-desk:hover img {
+    transform: scale(1.02);
+}
+
 .float {
     position: absolute;
     font-size: 44px;
     animation: naik-turun 5s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
 }
 
-.float.f1 { top: -30px;   left: -70px; }
-.float.f2 { top: -20px;   right: -70px; }
-.float.f3 { bottom: 20px; left: -80px; }
-.float.f4 { bottom: 10px; right: -75px; }
+.float.f1 { top: -30px;   left: -70px;  animation-delay: 0s; }
+.float.f2 { top: -20px;   right: -70px; animation-delay: 0.7s; }
+.float.f3 { bottom: 20px; left: -80px;  animation-delay: 1.4s; }
+.float.f4 { bottom: 10px; right: -75px; animation-delay: 2.1s; }
 
 @keyframes naik-turun {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-12px) rotate(4deg); }
 }
 
-/* hiasan kecil (bintang, dll) */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 .deco {
     position: absolute;
     pointer-events: none;
     color: var(--putih);
     opacity: 0.8;
+    animation: naik-turun 7s ease-in-out infinite;
 }
+
+.deco:nth-child(2n) { animation-duration: 9s; animation-direction: reverse; }
 
 .deco svg {
     width: 100%;
@@ -164,7 +225,6 @@ section, footer, header {
     stroke: none;
 }
 
-/* posisi tiap hiasan */
 .d1 { top: 22%; left: 8%;   width: 44px; height: 44px; }
 .d2 { top: 34%; right: 9%;  width: 34px; height: 34px; }
 .d3 { top: 60%; left: 5%;   width: 22px; height: 22px; }
@@ -172,20 +232,31 @@ section, footer, header {
 .d5 { top: 16%; right: 24%; width: 18px; height: 18px; }
 .d6 { top: 12%; left: 30%;  width: 90px; height: 60px; opacity: 0.5; }
 
-/* ============ WADAH SETIAP BAGIAN ============ */
 .container {
-    max-width: 980px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 80px 20px;
+    padding: 90px 24px;
     text-align: center;
 }
 
 .container h2 {
-    font-size: 32px;
-    margin-bottom: 30px;
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 32px;
+    display: inline-block;
+    position: relative;
 }
 
-/* ============ TENTANG SAYA ============ */
+.container h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: var(--putih);
+    border-radius: 3px;
+    opacity: 0.6;
+}
+
 .about-card {
     display: flex;
     align-items: center;
@@ -195,6 +266,15 @@ section, footer, header {
     background: var(--kaca);
     border: 1px solid var(--garis-kaca);
     border-radius: 25px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .about-image img {
@@ -202,13 +282,19 @@ section, footer, header {
     height: 190px;
     object-fit: cover;
     border-radius: 20px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .about-text p {
     margin-bottom: 14px;
+    font-size: clamp(14px, 1.5vw, 16px);
 }
 
-/* ============ SKILL ============ */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -216,10 +302,20 @@ section, footer, header {
 }
 
 .skills-item {
-    padding: 20px;
+    padding: 24px 20px;
     background: var(--kaca);
     border: 1px solid var(--garis-kaca);
     border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    cursor: default;
+}
+
+.skills-item:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: var(--shadow-hover);
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .skills-item img {
@@ -229,9 +325,13 @@ section, footer, header {
     margin-bottom: 12px;
     background: var(--putih);
     border-radius: 15px;
+    transition: transform var(--transition);
 }
 
-/* ============ SERTIFIKAT ============ */
+.skills-item:hover img {
+    transform: rotate(-6deg) scale(1.1);
+}
+
 .cert-grid {
     display: flex;
     flex-wrap: wrap;
@@ -245,6 +345,14 @@ section, footer, header {
     background: var(--kaca);
     border: 1px solid var(--garis-kaca);
     border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cert-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: var(--shadow-hover);
 }
 
 .cert-card img {
@@ -253,6 +361,11 @@ section, footer, header {
     object-fit: cover;
     border-radius: 12px;
     margin-bottom: 10px;
+    transition: transform var(--transition);
+}
+
+.cert-card:hover img {
+    transform: scale(1.05);
 }
 
 .link-sertifikat {
@@ -261,12 +374,11 @@ section, footer, header {
     text-decoration: none;
 }
 
-/* ============ PORTOFOLIO ============ */
 .portfolio-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
 }
 
@@ -276,6 +388,15 @@ section, footer, header {
     border: 1px solid var(--garis-kaca);
     border-radius: 20px;
     text-align: left;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
 }
 
 .portfolio-card img {
@@ -283,6 +404,11 @@ section, footer, header {
     width: 100%;
     height: 190px;
     object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.08);
 }
 
 .portfolio-card p {
@@ -290,37 +416,53 @@ section, footer, header {
     font-weight: 600;
 }
 
-/* ============ KONTAK ============ */
 .contact-description {
     max-width: 560px;
     margin: 0 auto 25px;
 }
 
 .contact-form {
-    max-width: 580px;
+    max-width: 600px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding: 25px;
+    padding: 28px;
     background: var(--kaca);
     border: 1px solid var(--garis-kaca);
     border-radius: 25px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: box-shadow var(--transition);
+}
+
+.contact-form:focus-within {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15), var(--shadow-soft);
 }
 
 .contact-form input,
 .contact-form textarea {
-    padding: 12px 16px;
+    padding: 13px 16px;
     color: var(--putih);
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid var(--garis-kaca);
     border-radius: 12px;
     font-family: inherit;
     font-size: 15px;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    border-color: var(--putih);
+    transform: translateY(-2px);
 }
 
 .contact-form textarea {
     min-height: 140px;
+    resize: vertical;
 }
 
 .contact-form ::placeholder {
@@ -329,21 +471,28 @@ section, footer, header {
 
 .contact-form button {
     align-self: flex-start;
-    padding: 12px 30px;
+    padding: 13px 34px;
     color: var(--biru-tua);
     background: var(--putih);
     border: none;
     border-radius: 50px;
     font-family: inherit;
     font-weight: 600;
+    font-size: 15px;
     cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
 }
 
 .contact-form button:hover {
     background: #dde9ff;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
-/* ============ SOSIAL MEDIA ============ */
+.contact-form button:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
 .social-links {
     display: flex;
     flex-wrap: wrap;
@@ -361,6 +510,15 @@ section, footer, header {
     background: var(--kaca);
     border: 1px solid var(--garis-kaca);
     border-radius: 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.social-item:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: var(--shadow-soft);
+    background: rgba(255, 255, 255, 0.22);
 }
 
 .social-item img {
@@ -369,9 +527,13 @@ section, footer, header {
     padding: 4px;
     background: var(--putih);
     border-radius: 50%;
+    transition: transform var(--transition);
 }
 
-/* ============ FOOTER ============ */
+.social-item:hover img {
+    transform: rotate(12deg);
+}
+
 .footer {
     text-align: center;
     padding: 40px 20px 30px;
@@ -379,13 +541,12 @@ section, footer, header {
     border-top: 1px solid var(--garis-kaca);
 }
 
-/* ============ TOMBOL MUSIK ============ */
 .music-btn {
-    position: fixed; /* tetap di pojok kanan bawah */
-    bottom: 50px;
-    right: 50px;
-    width: 76px;
-    height: 76px;
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 72px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -393,45 +554,132 @@ section, footer, header {
     border: 5px solid #101c30;
     border-radius: 50%;
     cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.music-btn:hover {
+    transform: scale(1.12) rotate(8deg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.music-btn:active {
+    transform: scale(1.02);
 }
 
 .music-btn svg {
-    width: 27px;
-    height: 27px;
+    width: 26px;
+    height: 26px;
     fill: none;
     stroke: #101c30;
     stroke-width: 1.8;
 }
 
-/* ============ BUKU TAMU ============ */
 .judul-bukutamu {
     color: var(--putih);
     text-decoration: none;
+    transition: opacity var(--transition);
 }
 
-/* ============ TAMPILAN HP / LAYAR KECIL ============ */
+.judul-bukutamu:hover {
+    opacity: 0.8;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 992px) {
+    .navbar-wrapper { padding: 14px 30px; }
+    .container { padding: 75px 24px; }
+    .hero-desk { width: 320px; }
+}
+
 @media (max-width: 768px) {
+    html { scroll-padding-top: 130px; }
+
     .navbar-wrapper { padding: 14px 20px; }
     .navbar { flex-direction: column; gap: 10px; }
     .navbar ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
     .navbar a { font-size: 13px; }
+    .logo { font-size: 32px; }
+
+    .hero {
+        min-height: auto;
+        padding: 50px 20px 40px;
+    }
+    .hero-desk { width: 300px; max-width: 90%; margin-top: 40px; }
+    .hero-desk img { border-radius: 12px; }
 
     .about-card {
         flex-direction: column;
         text-align: center;
+        padding: 28px 22px;
+    }
+    .about-image img {
+        width: 150px;
+        height: 150px;
     }
 
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .portfolio-grid { grid-template-columns: 1fr; }
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    .skills-item { padding: 18px 14px; }
+    .skills-item img { width: 56px; height: 56px; }
 
-    .float { font-size: 34px; }
-    .float.f1, .float.f3 { left: -30px; }
-    .float.f2, .float.f4 { right: -30px; }
-    .d6 { display: none; }
+    .cert-card { width: calc(50% - 12px); min-width: 140px; }
+    .cert-card img { height: 110px; }
 
-    .hero h1 { font-size: 32px; }
-    .container { padding: 55px 16px; }
+    .portfolio-grid { grid-template-columns: 1fr; max-width: 420px; }
+    .portfolio-card img { height: 200px; }
+
+    .float { font-size: 32px; }
+    .float.f1, .float.f3 { left: -20px; }
+    .float.f2, .float.f4 { right: -20px; }
+    .d6, .d5 { display: none; }
+    .d1, .d2 { width: 28px; height: 28px; }
+    .d3, .d4 { width: 18px; height: 18px; }
+
+    .contact-form { padding: 22px 18px; }
     .contact-form button { align-self: stretch; }
 
-    .music-btn { bottom: 20px; right: 20px; width: 60px; height: 60px; }
+    .music-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 58px;
+        height: 58px;
+        border-width: 4px;
+    }
+    .music-btn svg { width: 20px; height: 20px; }
+}
+
+@media (max-width: 420px) {
+    .container { padding: 55px 16px; }
+    .container h2 { font-size: 24px; }
+    .hero-desk { width: 260px; }
+    .float { font-size: 26px; }
+    .skills-grid { gap: 10px; }
+    .cert-card { width: 100%; }
+    .social-item { font-size: 13px; padding: 8px 14px 8px 10px; }
+    .social-item img { width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
